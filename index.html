@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#001000">
+
+<title>BLOOD SYSTEM</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#000;color:#00ff41;
+
+ font-family:monospace;overflow:hidden;
+
+}
+
+.screen{
+
+ min-height:100vh;min-height:100dvh;
+
+ display:flex;flex-direction:column;
+
+ justify-content:center;align-items:center;
+
+ text-align:center;padding:20px;
+
+ background:radial-gradient(#003d0b,#000 75%);
+
+ position:relative;overflow:hidden;
+
+}
+
+.screen:after{
+
+ content:"";position:absolute;inset:0;
+
+ pointer-events:none;
+
+ background:repeating-linear-gradient(
+
+ transparent 0px,transparent 3px,
+
+ #00ff4110 4px,#00ff4110 5px);
+
+}
+
+.logo{
+
+ letter-spacing:6px;color:#fff;
+
+ text-shadow:0 0 15px #00ff41;
+
+}
+
+h1{
+
+ font-size:clamp(27px,8vw,44px);
+
+ text-shadow:3px 0 #00ff41,-3px 0 #003300;
+
+ animation:glitch .2s infinite;
+
+}
+
+@keyframes glitch{
+
+ 0%{transform:translate(0)}
+
+ 25%{transform:translate(2px,-1px)}
+
+ 50%{transform:translate(-2px,1px)}
+
+ 75%{transform:translate(1px,2px)}
+
+ 100%{transform:translate(0)}
+
+}
+
+.warning{color:#aaffaa;font-size:12px}
+
+.terminal{
+
+ width:100%;max-width:430px;
+
+ border:1px solid #00ff41;
+
+ padding:15px;background:#001000;
+
+ text-align:left;font-size:12px;line-height:2;
+
+ box-shadow:0 0 20px #00ff4166;
+
+}
+
+.line{animation:blink 1s infinite}
+
+@keyframes blink{50%{opacity:.2}}
+
+.timer{
+
+ font-size:36px;color:white;
+
+ margin:20px;text-shadow:0 0 15px #00ff41;
+
+}
+
+button{
+
+ background:#001000;color:#00ff41;
+
+ border:1px solid #00ff41;
+
+ padding:14px 35px;font-family:monospace;
+
+ font-size:16px;margin-top:15px;
+
+}
+
+button:active{background:#00ff41;color:black}
+
+#exit{display:none;color:white}
+
+canvas{
+
+ position:absolute;inset:0;width:100%;height:100%;
+
+ opacity:.17;pointer-events:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="screen">
+
+<canvas id="matrix"></canvas>
+
+<div class="logo">BLOOD SYSTEM</div>
+
+<h1>⚠ SYSTEM ALERT</h1>
+
+<p class="warning">ADVANCED CYBER SECURITY DEMO</p>
+
+<div class="terminal" id="terminal">
+
+<div>[SYSTEM] Initializing...</div>
+
+<div>[SCAN] Demo environment ready</div>
+
+<div>[NETWORK] Connection simulated</div>
+
+<div>[SECURITY] No files modified</div>
+
+<div>[STATUS] DEMO ACTIVE</div>
+
+<div class="line">root@blood:~# _</div>
+
+</div>
+
+<div class="timer" id="timer">48:00:00</div>
+
+<p class="warning">SIMULATION ONLY — NO REAL ENCRYPTION</p>
+
+<button onclick="stopDemo()">EXIT DEMO</button>
+
+<h2 id="exit">DEMO STOPPED ✓</h2>
+
+</div>
+
+<script>
+
+// Matrix animation
+
+const canvas=document.getElementById("matrix");
+
+const ctx=canvas.getContext("2d");
+
+let drops=[];
+
+function resize(){
+
+ canvas.width=innerWidth;
+
+ canvas.height=innerHeight;
+
+ drops=Array(Math.ceil(canvas.width/15)).fill(1);
+
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+setInterval(()=>{
+
+ ctx.fillStyle="rgba(0,0,0,.12)";
+
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle="#00ff41";
+
+ ctx.font="14px monospace";
+
+ drops.forEach((y,i)=>{
+
+  ctx.fillText(
+
+   String.fromCharCode(33+Math.random()*90),
+
+   i*15,y*15
+
+  );
+
+  if(y*15>canvas.height&&Math.random()>.975)drops[i]=0;
+
+  drops[i]++;
+
+ });
+
+},50);
+
+// Demo countdown
+
+let seconds=48*60*60;
+
+let active=true;
+
+setInterval(()=>{
+
+ if(!active)return;
+
+ seconds=Math.max(0,seconds-1);
+
+ let h=String(Math.floor(seconds/3600)).padStart(2,"0");
+
+ let m=String(Math.floor(seconds%3600/60)).padStart(2,"0");
+
+ let s=String(seconds%60).padStart(2,"0");
+
+ document.getElementById("timer").textContent=h+":"+m+":"+s;
+
+},1000);
+
+function stopDemo(){
+
+ active=false;
+
+ document.getElementById("timer").textContent="STOPPED";
+
+ document.getElementById("exit").style.display="block";
+
+}
+
+</script>
+
+</body>
+
+</html>
